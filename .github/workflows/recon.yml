@@ -1,0 +1,55 @@
+name: recon
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: recon
+  cancel-in-progress: false
+jobs:
+  recon:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      XAPK_URL: "https://androidpot.net/apps/com.anthropic.claude/download/26121151/file?arch=arm64"
+      XAPK_SHA256: "92bbbac52244b44c4edfb64428003c28359c7444f7f3b251d2f07f5c1b4b8681"
+      BASE_SHA256: "a78f523d68514b3cce1ebc1b52f8def4dfe267f2ca789d08b7353fa796e24998"
+      ARM64_SHA256: "081c3936cf65569a32e47608849dd380ac12f29f5effb564f308e22f576a06ee"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: recon
+        run: bash scripts/recon.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: report
+          path: report
+          if-no-files-found: ignore
+          retention-days: 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jadx-full
+          path: work/jadx/sources
+          if-no-files-found: ignore
+          retention-days: 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apktool-full
+          path: work/apktool
+          if-no-files-found: ignore
+          retention-days: 5
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: logs
+          path: |
+            work/jadx.log
+            work/apktool.log
+          if-no-files-found: ignore
+          retention-days: 5
