@@ -1,0 +1,21 @@
+name: extract
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "run id de origem"
+        default: "50448639257"
+permissions:
+  contents: write
+  actions: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SRC_RUN: ${{ inputs.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: extract
+        run: bash scripts/extract.sh
