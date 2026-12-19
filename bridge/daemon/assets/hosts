@@ -1,0 +1,8 @@
+127.0.0.1 localhost
+::1 ip6-localhost
+127.0.0.1 api.anthropic.com
+127.0.0.1 api.claude.ai
+127.0.0.1 claude.ai
+127.0.0.1 a.claude.ai
+127.0.0.1 a-api.anthropic.com
+127.0.0.1 a-cdn.claude.ai
