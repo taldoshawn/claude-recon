@@ -1,0 +1,72 @@
+## api.anthropic.com
+smali_classes5/f53/cw.smali
+smali/f89/t.smali
+smali_classes6/k86/l.smali
+## api.claude.ai
+smali/f4/b5.smali
+## OkHttpClient
+smali_classes7/q38/j.smali
+smali_classes7/o23/bt0.smali
+smali_classes7/o23/bt2.smali
+smali_classes7/m00/g.smali
+smali_classes7/com/plaid/internal/ac.smali
+smali_classes7/com/plaid/internal/ae.smali
+smali_classes7/com/plaid/internal/zb.smali
+smali_classes7/com/plaid/internal/yb.smali
+smali_classes7/com/plaid/internal/d0.smali
+smali_classes7/com/plaid/internal/eb.smali
+smali_classes7/com/plaid/internal/z2.smali
+smali_classes7/com/plaid/internal/bb.smali
+smali_classes7/com/plaid/internal/be.smali
+smali_classes7/com/plaid/internal/e0.smali
+smali_classes7/com/plaid/internal/f.smali
+smali_classes7/com/plaid/internal/ta.smali
+smali_classes7/com/plaid/internal/xb.smali
+smali_classes7/com/plaid/internal/yd.smali
+smali_classes7/q28/h.smali
+smali_classes7/q28/b.smali
+smali_classes7/q32/d.smali
+smali_classes7/p42/d.smali
+smali_classes5/i13/cz.smali
+smali_classes5/i13/bh.smali
+smali_classes5/i13/bk.smali
+smali_classes5/d70/b8.smali
+smali_classes5/h04/d.smali
+smali_classes5/q39/c.smali
+smali_classes5/h01/bq.smali
+smali_classes5/h01/bv.smali
+smali_classes5/h91/c2.smali
+smali_classes5/i93/c0.smali
+smali_classes5/f41/f1.smali
+smali_classes5/f41/gc.smali
+smali_classes5/i02/gz.smali
+smali_classes5/i02/b7.smali
+smali_classes5/f47/w.smali
+smali_classes5/i00/v.smali
+smali/c78/q.smali
+smali/e4/f7.smali
+## sslSocketFactory
+smali_classes7/o23/bs7.smali
+smali_classes2/okhttp3/OkHttpClient.smali
+smali_classes2/io/sentry/SentryOptions.smali
+## hostnameVerifier
+## CertificatePinner
+## TrustManager
+smali_classes7/o23/bx1.smali
+smali_classes7/o23/bt2.smali
+smali_classes7/q32/c.smali
+smali_classes7/q32/d.smali
+smali_classes5/i00/b7.smali
+smali_classes6/k78/j.smali
+smali_classes2/okhttp3/OkHttpClient.smali
+smali_classes2/j07/b6.smali
+smali_classes2/g64/b.smali
+smali_classes2/q27/j.smali
+smali_classes2/q24/q.smali
+smali_classes2/e93/z.smali
+smali_classes2/q32/g.smali
+smali_classes2/q32/b.smali
+smali_classes2/h93/br.smali
+smali_classes2/i46/br.smali
+smali_classes2/q33/d.smali
+smali_classes2/q20/bn.smali

@@ -1,0 +1,252 @@
+== xml resource files
+### APKTOOL_RENAMED_0x7f170000.xml
+<?xml version="1.0" encoding="utf-8"?>
+<restrictions
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <restriction android:description="@string/APKTOOL_RENAMED_0x7f141678" android:title="@string/APKTOOL_RENAMED_0x7f141679" android:key="isEmailLoginEnabled" android:defaultValue="true" android:restrictionType="bool" />
+    <restriction android:description="@string/APKTOOL_RENAMED_0x7f14167a" android:title="@string/APKTOOL_RENAMED_0x7f14167b" android:key="isGoogleLoginEnabled" android:defaultValue="true" android:restrictionType="bool" />
+</restrictions>
+
+### APKTOOL_RENAMED_0x7f170001.xml
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <include domain="sharedpref" path="app_prefs.xml" />
+    <include domain="file" path="datastores/app_stats.preferences_pb" />
+    <include domain="sharedpref" path="app_stats.xml" />
+    <include domain="sharedpref" path="app_prefs_widget_settings.xml" />
+    <include domain="file" path="datastores/stt.preferences_pb" />
+    <include domain="file" path="datastores/external_links.preferences_pb" />
+    <include domain="file" path="datastores/accessibility.preferences_pb" />
+    <include domain="file" path="datastores/code_diff.preferences_pb" />
+</full-backup-content>
+
+### APKTOOL_RENAMED_0x7f170002.xml
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:description="@string/APKTOOL_RENAMED_0x7f140d41" android:minWidth="@dimen/APKTOOL_RENAMED_0x7f07005b" android:minHeight="@dimen/APKTOOL_RENAMED_0x7f070058" android:updatePeriodMillis="0" android:initialLayout="@layout/APKTOOL_RENAMED_0x7f0e00f2" android:configure="com.anthropic.claude.widget.ClaudeWidgetConfigActivity" android:previewImage="@drawable/claude_appwidget_preview" android:resizeMode="horizontal|vertical" android:minResizeWidth="@dimen/APKTOOL_RENAMED_0x7f07005a" android:minResizeHeight="@dimen/APKTOOL_RENAMED_0x7f070059" android:widgetCategory="home_screen" android:widgetFeatures="reconfigurable|configuration_optional" android:previewLayout="@layout/APKTOOL_RENAMED_0x7f0e00f1" android:maxResizeWidth="@dimen/APKTOOL_RENAMED_0x7f070057" android:targetCellWidth="@integer/APKTOOL_RENAMED_0x7f0c0008" android:targetCellHeight="@integer/APKTOOL_RENAMED_0x7f0c0007"
+  xmlns:android="http://schemas.android.com/apk/res/android" />
+
+### APKTOOL_RENAMED_0x7f170003.xml
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:description="@string/APKTOOL_RENAMED_0x7f140d41" android:minWidth="@dimen/APKTOOL_RENAMED_0x7f07005b" android:minHeight="@dimen/APKTOOL_RENAMED_0x7f070058" android:updatePeriodMillis="0" android:initialLayout="@layout/APKTOOL_RENAMED_0x7f0e00f2" android:configure="com.anthropic.claude.widget.ClaudeWidgetConfigActivity" android:previewImage="@drawable/claude_appwidget_preview" android:resizeMode="horizontal|vertical" android:minResizeWidth="@dimen/APKTOOL_RENAMED_0x7f07005a" android:minResizeHeight="@dimen/APKTOOL_RENAMED_0x7f070059" android:widgetCategory="home_screen" android:widgetFeatures="reconfigurable|configuration_optional" android:previewLayout="@layout/APKTOOL_RENAMED_0x7f0e00f3" android:maxResizeWidth="@dimen/APKTOOL_RENAMED_0x7f070057" android:targetCellWidth="@integer/APKTOOL_RENAMED_0x7f0c0008" android:targetCellHeight="3"
+  xmlns:android="http://schemas.android.com/apk/res/android" />
+
+### APKTOOL_RENAMED_0x7f170004.xml
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:description="@string/APKTOOL_RENAMED_0x7f140f49" android:minWidth="250.0dp" android:minHeight="110.0dp" android:updatePeriodMillis="0" android:initialLayout="@layout/APKTOOL_RENAMED_0x7f0e00f2" android:previewImage="@drawable/code_sessions_appwidget_preview" android:resizeMode="horizontal|vertical" android:minResizeWidth="230.0dp" android:minResizeHeight="@dimen/APKTOOL_RENAMED_0x7f070067" android:widgetCategory="home_screen|not_keyguard" android:maxResizeWidth="@dimen/APKTOOL_RENAMED_0x7f070057" android:targetCellWidth="4" android:targetCellHeight="2"
+  xmlns:android="http://schemas.android.com/apk/res/android" />
+
+### APKTOOL_RENAMED_0x7f170005.xml
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:description="@string/APKTOOL_RENAMED_0x7f140dae" android:minWidth="@dimen/APKTOOL_RENAMED_0x7f070069" android:minHeight="@dimen/APKTOOL_RENAMED_0x7f070069" android:updatePeriodMillis="0" android:initialLayout="@layout/APKTOOL_RENAMED_0x7f0e00f2" android:previewImage="@drawable/code_shortcuts_widget_preview" android:resizeMode="horizontal|vertical" android:minResizeWidth="@dimen/APKTOOL_RENAMED_0x7f070069" android:minResizeHeight="@dimen/APKTOOL_RENAMED_0x7f070067" android:widgetCategory="home_screen" android:previewLayout="@layout/APKTOOL_RENAMED_0x7f0e00f6" android:targetCellWidth="4" android:targetCellHeight="2"
+  xmlns:android="http://schemas.android.com/apk/res/android" />
+
+### APKTOOL_RENAMED_0x7f170006.xml
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:description="@string/APKTOOL_RENAMED_0x7f140dae" android:minWidth="@dimen/APKTOOL_RENAMED_0x7f070069" android:minHeight="@dimen/APKTOOL_RENAMED_0x7f070069" android:updatePeriodMillis="0" android:initialLayout="@layout/APKTOOL_RENAMED_0x7f0e00f2" android:previewImage="@drawable/code_shortcuts_widget_preview" android:resizeMode="horizontal|vertical" android:minResizeWidth="@dimen/APKTOOL_RENAMED_0x7f070069" android:minResizeHeight="@dimen/APKTOOL_RENAMED_0x7f070067" android:widgetCategory="home_screen" android:previewLayout="@layout/APKTOOL_RENAMED_0x7f0e00f7" android:targetCellWidth="4" android:targetCellHeight="2"
+  xmlns:android="http://schemas.android.com/apk/res/android" />
+
+### APKTOOL_RENAMED_0x7f170008.xml
+<?xml version="1.0" encoding="utf-8"?>
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="app_prefs.xml" />
+        <include domain="file" path="datastores/app_stats.preferences_pb" />
+        <include domain="sharedpref" path="app_stats.xml" />
+        <include domain="sharedpref" path="app_prefs_widget_settings.xml" />
+        <include domain="file" path="datastores/stt.preferences_pb" />
+        <include domain="file" path="datastores/external_links.preferences_pb" />
+        <include domain="file" path="datastores/accessibility.preferences_pb" />
+        <include domain="file" path="datastores/code_diff.preferences_pb" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="app_prefs.xml" />
+        <include domain="file" path="datastores/app_stats.preferences_pb" />
+        <include domain="sharedpref" path="app_stats.xml" />
+        <include domain="sharedpref" path="app_prefs_widget_settings.xml" />
+        <include domain="file" path="datastores/stt.preferences_pb" />
+        <include domain="file" path="datastores/external_links.preferences_pb" />
+        <include domain="file" path="datastores/accessibility.preferences_pb" />
+        <include domain="file" path="datastores/code_diff.preferences_pb" />
+    </device-transfer>
+</data-extraction-rules>
+
+### APKTOOL_RENAMED_0x7f170009.xml
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="tmp_camera" path="/tmp/" />
+    <cache-path name="tmp_draft" path="/tmp/" />
+    <cache-path name="tmp_chart" path="/tmp/" />
+    <files-path name="kept_tmp" path="/tmp/" />
+    <external-path name="downloads" path="Download/" />
+    <external-files-path name="own_downloads" path="Download/" />
+</paths>
+
+### APKTOOL_RENAMED_0x7f17000b.xml
+<?xml version="1.0" encoding="utf-8"?>
+<locale-config
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <locale android:name="en-US" />
+    <locale android:name="am" />
+    <locale android:name="es-419" />
+    <locale android:name="zh-Hans" />
+    <locale android:name="zh-Hant" />
+    <locale android:name="bho" />
+    <locale android:name="bn" />
+    <locale android:name="da" />
+    <locale android:name="de" />
+    <locale android:name="es-ES" />
+    <locale android:name="fi" />
+    <locale android:name="fil" />
+    <locale android:name="fr" />
+    <locale android:name="gu" />
+    <locale android:name="ha" />
+    <locale android:name="hi" />
+    <locale android:name="in" />
+    <locale android:name="it" />
+    <locale android:name="ja" />
+    <locale android:name="kn" />
+    <locale android:name="ko" />
+    <locale android:name="ml" />
+    <locale android:name="mr" />
+    <locale android:name="nb" />
+    <locale android:name="nl" />
+    <locale android:name="pt" />
+    <locale android:name="pt-PT" />
+    <locale android:name="ru" />
+    <locale android:name="sv" />
+    <locale android:name="sw" />
+    <locale android:name="ta" />
+    <locale android:name="te" />
+    <locale android:name="th" />
+    <locale android:name="tr" />
+    <locale android:name="uk" />
+    <locale android:name="vi" />
+</locale-config>
+
+### APKTOOL_RENAMED_0x7f17000c.xml
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:description="@string/APKTOOL_RENAMED_0x7f1415d8" android:minWidth="250.0dp" android:minHeight="250.0dp" android:updatePeriodMillis="0" android:initialLayout="@layout/APKTOOL_RENAMED_0x7f0e02a2" android:configure="com.anthropic.claude.madewidget.ui.WidgetPickerActivity" android:resizeMode="horizontal|vertical" android:minResizeWidth="120.0dp" android:minResizeHeight="110.0dp" android:widgetCategory="home_screen|not_keyguard" android:widgetFeatures="reconfigurable" android:previewLayout="@layout/APKTOOL_RENAMED_0x7f0e02a7" android:targetCellWidth="4" android:targetCellHeight="4"
+  xmlns:android="http://schemas.android.com/apk/res/android" />
+
+### APKTOOL_RENAMED_0x7f17000d.xml
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <share-target android:targetClass="com.anthropic.claude.deeplink.DeepLinkActivity">
+        <data android:mimeType="image/*" />
+        <data android:mimeType="text/*" />
+        <data android:mimeType="application/pdf" />
+        <data android:mimeType="application/rtf" />
+        <data android:mimeType="application/epub+zip" />
+        <data android:mimeType="application/vnd.openxmlformats-officedocument.wordprocessingml.document" />
+        <data android:mimeType="application/msword" />
+        <data android:mimeType="application/vnd.oasis.opendocument.text" />
+        <data android:mimeType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" />
+        <data android:mimeType="application/vnd.ms-excel" />
+        <data android:mimeType="application/vnd.openxmlformats-officedocument.presentationml.presentation" />
+        <data android:mimeType="application/x-ipynb+json" />
+        <data android:mimeType="application/json" />
+        <data android:mimeType="application/xml" />
+        <data android:mimeType="application/yaml" />
+        <data android:mimeType="application/x-yaml" />
+        <data android:mimeType="application/javascript" />
+        <data android:mimeType="application/x-sh" />
+        <data android:mimeType="application/vnd.ms-powerpoint" />
+        <data android:mimeType="application/vnd.ms-excel.sheet.macroEnabled.12" />
+        <data android:mimeType="application/vnd.ms-excel.sheet.macroenabled.12" />
+        <data android:mimeType="application/sql" />
+        <data android:mimeType="application/x-sql" />
+        <data android:mimeType="application/zip" />
+        <data android:mimeType="application/x-zip-compressed" />
+        <data android:mimeType="video/*" />
+        <data android:mimeType="audio/*" />
+        <category android:name="com.anthropic.claude.category.NEW_CHAT_SHARE_TARGET" />
+    </share-target>
+    <share-target android:targetClass="com.anthropic.claude.madewidget.ui.WidgetShareActivity">
+        <data android:mimeType="text/plain" />
+        <category android:name="com.anthropic.claude.category.MADE_WIDGET_SHARE_TARGET" />
+    </share-target>
+</shortcuts>
+
+### APKTOOL_RENAMED_0x7f17000e.xml
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:description="@string/APKTOOL_RENAMED_0x7f1415d8" android:minWidth="110.0dp" android:minHeight="110.0dp" android:updatePeriodMillis="0" android:initialLayout="@layout/APKTOOL_RENAMED_0x7f0e02a2" android:configure="com.anthropic.claude.madewidget.ui.WidgetPickerActivity" android:resizeMode="horizontal|vertical" android:minResizeWidth="120.0dp" android:minResizeHeight="110.0dp" android:widgetCategory="home_screen|not_keyguard" android:widgetFeatures="reconfigurable" android:previewLayout="@layout/APKTOOL_RENAMED_0x7f0e02a8" android:targetCellWidth="2" android:targetCellHeight="2"
+  xmlns:android="http://schemas.android.com/apk/res/android" />
+
+### APKTOOL_RENAMED_0x7f17000f.xml
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:description="@string/APKTOOL_RENAMED_0x7f1415d8" android:minWidth="110.0dp" android:minHeight="250.0dp" android:updatePeriodMillis="0" android:initialLayout="@layout/APKTOOL_RENAMED_0x7f0e02a2" android:configure="com.anthropic.claude.madewidget.ui.WidgetPickerActivity" android:resizeMode="horizontal|vertical" android:minResizeWidth="120.0dp" android:minResizeHeight="110.0dp" android:widgetCategory="home_screen|not_keyguard" android:widgetFeatures="reconfigurable" android:previewLayout="@layout/APKTOOL_RENAMED_0x7f0e02a9" android:targetCellWidth="2" android:targetCellHeight="4"
+  xmlns:android="http://schemas.android.com/apk/res/android" />
+
+### APKTOOL_RENAMED_0x7f170010.xml
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:description="@string/APKTOOL_RENAMED_0x7f1415d8" android:minWidth="250.0dp" android:minHeight="110.0dp" android:updatePeriodMillis="0" android:initialLayout="@layout/APKTOOL_RENAMED_0x7f0e02a2" android:configure="com.anthropic.claude.madewidget.ui.WidgetPickerActivity" android:resizeMode="horizontal|vertical" android:minResizeWidth="120.0dp" android:minResizeHeight="110.0dp" android:widgetCategory="home_screen|not_keyguard" android:widgetFeatures="reconfigurable" android:previewLayout="@layout/APKTOOL_RENAMED_0x7f0e02aa" android:targetCellWidth="4" android:targetCellHeight="2"
+  xmlns:android="http://schemas.android.com/apk/res/android" />
+
+### APKTOOL_RENAMED_0x7f170011.xml
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config cleartextTrafficPermitted="false">
+        <domain includeSubdomains="true">localhost</domain>
+    </domain-config>
+</network-security-config>
+
+### APKTOOL_RENAMED_0x7f170012.xml
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="plaid_images" path="plaid-sdk/images/" />
+</paths>
+
+### APKTOOL_RENAMED_0x7f170014.xml
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:description="@string/APKTOOL_RENAMED_0x7f1427cd" android:minWidth="110.0dp" android:minHeight="110.0dp" android:updatePeriodMillis="0" android:initialLayout="@layout/APKTOOL_RENAMED_0x7f0e00f2" android:previewImage="@drawable/usage_appwidget_preview" android:resizeMode="horizontal|vertical" android:minResizeWidth="110.0dp" android:minResizeHeight="@dimen/APKTOOL_RENAMED_0x7f070067" android:widgetCategory="home_screen" android:maxResizeWidth="@dimen/APKTOOL_RENAMED_0x7f070057" android:targetCellWidth="2" android:targetCellHeight="2"
+  xmlns:android="http://schemas.android.com/apk/res/android" />
+
+### APKTOOL_RENAMED_0x7f170015.xml
+<?xml version="1.0" encoding="utf-8"?>
+<voice-interaction-service android:sessionService="com.anthropic.claude.bell.assist.ClaudeVoiceInteractionSessionService" android:recognitionService="com.anthropic.claude.bell.assist.ClaudeRecognitionService" android:supportsAssist="true" android:supportsLaunchVoiceAssistFromKeyguard="false" android:supportsLocalInteraction="false"
+  xmlns:android="http://schemas.android.com/apk/res/android" />
+
+### APKTOOL_RENAMED_0x7f170016.xml
+<?xml version="1.0" encoding="utf-8"?>
+<splits>
+    <module name="">
+        <language>
+            <entry key="am" split="config.am" />
+            <entry key="bho" split="config.bho" />
+            <entry key="bn" split="config.bn" />
+            <entry key="da" split="config.da" />
+            <entry key="de" split="config.de" />
+            <entry key="es" split="config.es" />
+            <entry key="fi" split="config.fi" />
+            <entry key="fil" split="config.fil" />
+            <entry key="fr" split="config.fr" />
+            <entry key="gu" split="config.gu" />
+            <entry key="ha" split="config.ha" />
+            <entry key="hi" split="config.hi" />
+            <entry key="in" split="config.in" />
+            <entry key="it" split="config.it" />
+            <entry key="ja" split="config.ja" />
+            <entry key="kn" split="config.kn" />
+            <entry key="ko" split="config.ko" />
+            <entry key="ml" split="config.ml" />
+            <entry key="mr" split="config.mr" />
+            <entry key="nb" split="config.nb" />
+            <entry key="nl" split="config.nl" />
+            <entry key="pt" split="config.pt" />
+            <entry key="ru" split="config.ru" />
+            <entry key="sv" split="config.sv" />
+            <entry key="sw" split="config.sw" />
+            <entry key="ta" split="config.ta" />
+            <entry key="te" split="config.te" />
+            <entry key="th" split="config.th" />
+            <entry key="tl" split="config.tl" />
+            <entry key="tr" split="config.tr" />
+            <entry key="uk" split="config.uk" />
+            <entry key="vi" split="config.vi" />
+            <entry key="zh" split="config.zh" />
+        </language>
+    </module>
+</splits>
+

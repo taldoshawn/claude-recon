@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path name="tmp_camera" path="/tmp/" />
+    <cache-path name="tmp_draft" path="/tmp/" />
+    <cache-path name="tmp_chart" path="/tmp/" />
+    <files-path name="kept_tmp" path="/tmp/" />
+    <external-path name="downloads" path="Download/" />
+    <external-files-path name="own_downloads" path="Download/" />
+</paths>

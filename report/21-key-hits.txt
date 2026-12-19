@@ -1,0 +1,245 @@
+f33/bj3.java:3:import com.anthropic.claude.networking.sse.SseStreamException;
+f33/bj3.java:59:        SseStreamException sseStreamException = th instanceof SseStreamException ? (SseStreamException) th : null;
+f33/bj3.java:67:            SseStreamException sseStreamException2 = th instanceof SseStreamException ? (SseStreamException) th : null;
+f33/bj5.java:5:import com.anthropic.claude.networking.sse.SseStreamException;
+f33/bj5.java:286:        SseStreamException sseStreamException = th instanceof SseStreamException ? (SseStreamException) th : null;
+f33/bj2.java:3:import com.anthropic.claude.networking.sse.SseStreamException;
+f33/bj2.java:85:                SseStreamException sseStreamException = th instanceof SseStreamException ? (SseStreamException) th : null;
+d22/b6.java:5:    public static final String a = "com.anthropic.claude.api.purchase.PurchaseAttestation\nplay_integrity_token\nplay_integrity_mint_error\ncn?Tn?T";
+h02/r.java:11:import com.google.android.play.core.integrity.StandardIntegrityException;
+h02/r.java:921:        if (!(th instanceof StandardIntegrityException)) {
+h02/r.java:924:        StandardIntegrityException standardIntegrityException = (StandardIntegrityException) th;
+h02/b5.java:13:import com.google.android.play.core.integrity.StandardIntegrityException;
+h02/b5.java:225:        if (th instanceof StandardIntegrityException) {
+h02/b5.java:226:            return B0(((StandardIntegrityException) th).D());
+o23/bs7.java:81:                HostnameVerifier hostnameVerifierB5 = bt2Var3.B5();
+o23/bs7.java:87:                l58.m.V(sSLSocketFactoryB4, "sslSocketFactory");
+o23/bs7.java:101:                if (!hostnameVerifierB5.verify((strBR.startsWith("[") && strBR.endsWith("]")) ? strBR.substring(1, strBR.length() - 1) : strBR, sSLSocket.getSession())) {
+o23/bt2.java:105:            Class.forName("javax.net.ssl.X509ExtendedTrustManager").getMethod("checkServerTrusted", X509Certificate[].class, String.class, Socket.class);
+o23/bt2.java:400:                    v1VarG = v1.Q.G("Could not verify authority '" + str + "' for the rpc with no X509TrustManager available");
+o23/br8.java:23:    public /* synthetic */ br8(bc3 bc3Var, bc3 bc3Var2, SocketFactory socketFactory, SSLSocketFactory sSLSocketFactory, HostnameVerifier hostnameVerifier, bw0 bw0Var, int i, boolean z, long j, long j30, int i24, boolean z8, int i39, bp6 bp6Var, boolean z10, pp ppVar, byte[] bArr) {
+d08/d9.java:35:            mVar.H("Accept", "application/json, text/event-stream");
+d08/bw.java:5:    public static final String a = "com.anthropic.claude.api.mcp.McpLegalAttestation\ntype\ncontent_hash\nc:T:T";
+i13/b8.java:52:                    if (!p79.b5.C5(strD, "text/event-stream", false) && !p79.b5.C5(strD, "application/connect+", false) && b9Var.T() != 101) {
+i13/bd.java:9:    public static final List B = p52.v.T("/chat_conversations_v2", "/recents", ".RecentsService/", "/conversations", "/conversation/search");
+f53/r.java:16:import com.anthropic.claude.networking.sse.SseStreamException;
+f53/r.java:209:                SseStreamException sseStreamException = th instanceof SseStreamException ? (SseStreamException) th : null;
+f53/cw.java:13:    public static final Set C = p52.t.D9(new String[]{"https://api.anthropic.com/mcp/gdrive", "https://api.anthropic.com/mcp/gdrive/mcp", "https://api.anthropic.com/mcp/gdrive/sse"});
+g5/b9.java:3:import com.anthropic.claude.networking.sse.SseStreamException;
+g5/b9.java:89:                        SseStreamException sseStreamException = th instanceof SseStreamException ? (SseStreamException) th : null;
+j07/b6.java:8:import javax.net.ssl.X509ExtendedTrustManager;
+j07/b6.java:11:public final class b6 extends X509ExtendedTrustManager {
+j07/b6.java:12:    public final X509ExtendedTrustManager B;
+j07/b6.java:15:    public b6(X509ExtendedTrustManager x509ExtendedTrustManager, i26.d dVar) {
+j07/b6.java:16:        this.B = x509ExtendedTrustManager;
+j07/b6.java:50:    @Override // javax.net.ssl.X509TrustManager
+j07/b6.java:55:    @Override // javax.net.ssl.X509TrustManager
+j07/b6.java:61:    @Override // javax.net.ssl.X509TrustManager
+j07/b6.java:68:    @Override // javax.net.ssl.X509ExtendedTrustManager
+j07/b6.java:73:    @Override // javax.net.ssl.X509ExtendedTrustManager
+j07/b6.java:79:    @Override // javax.net.ssl.X509ExtendedTrustManager
+j07/b6.java:84:    @Override // javax.net.ssl.X509ExtendedTrustManager
+n78/g.java:194:            f62.bs.L("Error encoding AuthenticatorAttestationResponse to JSON object", e104);
+i98/dq.java:277:                        g59.b1.L(((j11.k) nVarB2).B, "ClientEventAttestation sign failed (project act)", g59.z.CG, 8);
+o44/c.java:24:        Integer numR8 = j7.b.R(-100, -19, "The StandardIntegrityTokenProvider is invalid (e.g. it is outdated).\nRequest a new integrity token provider by calling StandardIntegrityManager#prepareIntegrityToken.", "Unknown error processing integrity request.\nRetry with an exponential backoff. Consider filing a bug if fails consistently.\n", map);
+o44/c.java:50:        return !map2.containsKey(numValueOf) ? "" : ct.T((String) map.get(numValueOf), " (https://developer.android.com/google/play/integrity/reference/com/google/android/play/core/integrity/model/StandardIntegrityErrorCode.html#", (String) map2.get(numValueOf), ")");
+f94/bc_.java:1714:            java.lang.String r1 = "organizations/{organization_uuid}/chat_conversations/{chat_conversation_uuid}/task/{task_id}/stop"
+d98/mm.java:5498:        i22.m mVar = new i22.m(i22.bh.CF, "organizations/{organization}/chat_conversations/{chat}");
+d98/ln.java:53:                    i22.m mVar = new i22.m(i22.bh.CF, "organizations/{organization}/chat_conversations/{chat}/serving");
+g64/b.java:12:import javax.net.ssl.TrustManager;
+g64/b.java:13:import javax.net.ssl.TrustManagerFactory;
+g64/b.java:14:import javax.net.ssl.X509TrustManager;
+g64/b.java:26:        String name = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).getProvider().getName();
+g64/b.java:33:        TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+g64/b.java:37:        TrustManager[] trustManagers = trustManagerFactory.getTrustManagers();
+g64/b.java:40:        for (TrustManager trustManager : trustManagers) {
+g64/b.java:41:            if (trustManager instanceof X509TrustManager) {
+g64/b.java:45:        ((X509TrustManager) p52.b2.C1(arrayList)).checkServerTrusted(x509CertificateArr, "ECDHE_ECDSA");
+f37/b.java:5:import com.anthropic.claude.networking.sse.SseStreamException;
+f37/b.java:89:                boolean z = th2 instanceof SseStreamException;
+f37/b.java:93:                    d dVar = ((SseStreamException) th2).CF;
+com/anthropic/claude/networking/sse/SseStreamException.java:7:public final class SseStreamException extends Exception {
+com/anthropic/claude/networking/sse/SseStreamException.java:10:    public SseStreamException(d dVar) {
+q39/c.java:22:            bqVarB.D.B("Accept", "text/event-stream");
+l19/dr.java:109:            StringBuilder sbP = d2.fn.P("ws/voice/", z ? "webrtc/" : "", "organizations/", str, "/chat_conversations/");
+h24/b.java:28:        KeyGenParameterSpec keyGenParameterSpecBuild = new KeyGenParameterSpec.Builder("sync_2", 4).setAlgorithmParameterSpec(new ECGenParameterSpec("secp256r1")).setDigests("SHA-256").setAttestationChallenge(bArr).build();
+f84/b6.java:5:import com.anthropic.claude.networking.sse.SseStreamException;
+f84/b6.java:42:        SseStreamException sseStreamException = th instanceof SseStreamException ? (SseStreamException) th : null;
+j88/ck.java:21:            i22.m mVar = new i22.m(i22.bh.CG, "organizations/{organization}/chat_conversations");
+i17/t.java:153:                    z = p79.b5.BX(p79.x.FG(p79.x.F2(strD, ';', strD)).toString(), "text/event-stream");
+e86/b2.java:34:                Object objC = ((d28.v) tVar).B.C(wq.K(new i22.m(i22.bh.CG, "organizations/{organization}/chat_conversations/{chat}/share"), "organization", str, "chat", str2), g51.p.B(d28.b0.class), this);
+f04/fx.java:28:import com.anthropic.claude.networking.sse.SseStreamException;
+f04/fx.java:1750:    public static final SseStreamException T(Throwable th) {
+f04/fx.java:1752:        return new SseStreamException(f70.v.BR(th));
+d28/v.java:15:        i22.m mVar = new i22.m(i22.bh.CG, "organizations/{organization}/chat_conversations/{chat}/share");
+d28/v.java:77:        return this.B.C(wq.K(new i22.m(i22.bh.CF, "organizations/{organization}/chat_conversations/{chat}/latest"), "organization", str, "chat", str2), l60.d.B8(), fVar);
+e30/l.java:30:            i22.m mVar = new i22.m(i22.bh.CG, "organizations/{organization}/chat_conversations");
+d54/rw.java:37:                super(obj, h76.bm.class, "conditions", "getConditions()Lcom/anthropic/claude/login/attestation/AttestationConditions;", 0);
+d54/bs9.java:233:    private final java.lang.Object B5(java.lang.Object r25) throws com.anthropic.claude.networking.sse.SseStreamException {
+f71/j.java:71:                            b1.M(b1.B, th, "PlayIntegrityCreditClaimAttester: the mint threw; this purchase's claims get no new token.", null, null, null, 60);
+f71/j.java:89:                            b1.M(b1.B, th, "PlayIntegrityCreditClaimAttester: the mint threw; this purchase's claims get no new token.", null, null, null, 60);
+f71/j.java:149:                        b1.M(b1.B, th3, "PlayIntegrityCreditClaimAttester: could not record the mint's outcome.", null, null, null, 60);
+b96/b.java:322:            objC = ((c86.p) nVar).B.C(wq.K(new i22.m(bh.CF, "organizations/{organization_uuid}/chat_conversations/{chat_conversation_uuid}/composer_notices"), "organization_uuid", str, "chat_conversation_uuid", str2), g51.p.B(c86.x.class), bqVar);
+b96/b.java:494:            i22.m mVar = new i22.m(bh.CG, "organizations/{organization_uuid}/chat_conversations/{chat_conversation_uuid}/composer_notices/action");
+j10/mk.java:209:        mVar.H("Accept", "text/event-stream");
+j10/mt.java:29:        mVar.H("Accept", "text/event-stream");
+j10/q8.java:3:import com.anthropic.claude.networking.sse.SseStreamException;
+j10/q8.java:82:    public final Object D(n2 n2Var, f67.x xVar) throws SseStreamException {
+j10/q8.java:123:            throw new SseStreamException((d27.d) gVar);
+j10/q8.java:133:        throw new SseStreamException(new d27.c(new IllegalStateException("v2 ListSessions returned no resume_token")));
+j10/c9.java:17:        mVar.H("Accept", "text/event-stream");
+s3/g.java:18:import com.google.android.gms.fido.fido2.api.common.AttestationConveyancePreference;
+s3/g.java:185:        bVar.C(AttestationConveyancePreference.B(strOptString5.length() != 0 ? strOptString5 : "none"));
+e87/b1.java:225:                i22.m mVar = new i22.m(bh.CF, "organizations/{organization}/chat_conversations/{chat}/share_access");
+h99/c.java:371:                            if (p79.b5.BX(p79.x.FG(p79.x.F2(strD2, ';', strD2)).toString(), "text/event-stream")) {
+q27/j.java:13:import javax.net.ssl.X509TrustManager;
+q27/j.java:31:    public final X509TrustManager B0;
+q27/j.java:54:    public j(q qVar, List list, int i, r3 r3Var, br brVar, int i24, int i39, int i100, q20.c cVar, q20.h hVar, n nVar, s sVar, z zVar, b4 b4Var, HostnameVerifier hostnameVerifier, Proxy proxy, q20.c cVar2, ProxySelector proxySelector, boolean z, SocketFactory socketFactory, SSLSocketFactory sSLSocketFactory, X509TrustManager x509TrustManager, l2 l2Var) {
+q27/j.java:68:        this.R = hostnameVerifier;
+q27/j.java:75:        this.B0 = x509TrustManager;
+q27/j.java:115:        HostnameVerifier hostnameVerifier = jVar.R;
+q27/j.java:127:        return new j(jVar.B, jVar.C, i, r3Var, brVar, i24, i39, i100, cVar, hVar, nVar, sVar, zVar, b4Var, hostnameVerifier, proxy, cVar2, proxySelector, z, socketFactory, jVar.Z, jVar.B0, jVar.B1);
+q27/c.java:558:                                        HostnameVerifier hostnameVerifier = null;
+q27/c.java:562:                                            hostnameVerifier = jVar3.R;
+q27/c.java:572:                                        t tVar = new t(fVar, sVar, i102, i103, i104, i102, i105, z15, z16, new q20.b(str, i106, b4Var, socketFactory, sSLSocketFactory, hostnameVerifier, nVar, cVar, proxy, okHttpClient2.W, okHttpClient2.V, jVar3.V), qVar.CF.B8, qVar, brVarB);
+e66/c.java:36:        return p93.v.BB(p93.v.H(p93.v.M(new fs(bVar, gtVar, z ? f.D("organizations/{organization}/chat_conversations/{chat}/retry_completion", str, str2, hVar, p7Var) : f.D("organizations/{organization}/chat_conversations/{chat}/completion", str, str2, hVar, p7Var), gVar, dVar, null)), Integer.MAX_VALUE), bVar.G.C());
+d72/m.java:329:                    i22.m mVar3 = new i22.m(bhVar, "organizations/{organization}/chat_conversations/delete_many");
+i02/fb.java:6:import com.anthropic.claude.networking.sse.SseStreamException;
+i02/fb.java:129:                    SseStreamException sseStreamException = th instanceof SseStreamException ? (SseStreamException) th : null;
+k08/q.java:50:            mVar.H("Accept", "text/event-stream");
+q24/d.java:381:            HostnameVerifier hostnameVerifier = bVar.F;
+q24/d.java:382:            hostnameVerifier.getClass();
+q24/d.java:383:            if (!hostnameVerifier.verify(bVar.L.F, session)) {
+q24/d.java:539:            HostnameVerifier hostnameVerifier = this.N.B.F;
+q24/d.java:540:            hostnameVerifier.getClass();
+q24/d.java:541:            if (!hostnameVerifier.verify(bVarH.B, sSLSocket.getSession())) {
+j04/k.java:26:            i22.m mVar = new i22.m(bh.CF, "organizations/{organization_uuid}/chat_conversations/{chat_conversation_uuid}/task/{task_id}/status");
+d06/h.java:7:    public static final String a = "com.anthropic.claude.api.login.ClientAttestation\nplay_integrity_token\nplay_integrity_mint_error\nplay_integrity_standard_token\nplay_integrity_standard_mint_error\ncn?Tn?Tn?Tn?T";
+d06/h.java:34:        return ss.N("ClientAttestation(play_integrity_mint_error=", this.C, ")");
+k78/j.java:8:import javax.net.ssl.X509TrustManager;
+k78/j.java:34:        X509TrustManager x509TrustManager = okHttpClient.T;
+k78/j.java:35:        if (x509TrustManager == null) {
+k78/j.java:39:        if (!lVar.equals(bnVarC.T) || !x509TrustManager.equals(bnVarC.V)) {
+k78/j.java:44:        bnVarC.B1 = q32.g.B.D(x509TrustManager);
+k78/j.java:45:        bnVarC.V = x509TrustManager;
+k67/ck.java:225:                    strV = j7.b.V(str14, l33.b0.B(str13), "/chat_conversations/", l33.b0.B(str7));
+d44/bl.java:6:import com.anthropic.claude.networking.sse.SseStreamException;
+d44/bl.java:109:                SseStreamException sseStreamException = th instanceof SseStreamException ? (SseStreamException) th : null;
+j11/c2.java:338:            builder.setAttestationChallenge(bArr);
+j11/g.java:46:                SilentException.B(new SilentException(ss.N("ClientEventAttestation sign failed (", str3, ")"), thB38), g59.z.CG, p52.v.T("client_event_attestation_sign_failed", i3.b.B4(thB38)), 2);
+e93/z.java:14:import javax.net.ssl.TrustManagerFactory;
+e93/z.java:15:import javax.net.ssl.X509TrustManager;
+e93/z.java:37:        String name = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm()).getProvider().getName();
+e93/z.java:44:        ((X509TrustManager) this.B.getValue()).checkServerTrusted(x509CertificateArr, "ECDHE_ECDSA");
+d38/bk.java:5:import com.anthropic.claude.networking.sse.SseStreamException;
+d38/bk.java:459:                    ((p92.z) b0Var).M(new SseStreamException((d27.d) gVar2));
+i30/b.java:28:    public static final List B = v.T(v.T("organizations", null, "melange", "read"), v.T("organizations", null, "melange", "sensitive_cleanup"), v.T("organizations", null, "melange", "write_status", null), v.T("organizations", null, "memory", "reset"), v.T("organizations", null, "reflections", "settings"), v.T("organizations", null, "chat_conversations", null, "composer_notices"), v.T("organizations", null, "chat_conversations", null, "composer_notices", "action"), v.T("organizations", null, "chat_conversations", null, "chat_messages", null, "flags"), v.T("organizations", null, "cowork", "messages", null, "safety_flags"), v.T("organizations", null, "cowork", "safety_flags", "batch"), v.T("organizations", null, "election_card_refresh"), v.T("organizations", null, "experiences", "track"), v.T("organizations", null, "experiences", "claude_android", "deeplink", null), v.T("experience-framework", "election-card", null), v.T("claude-ai", "wb", null), v.T("organizations", null, "admin_requests", "cvp_access", "me"), v.T("organizations", null, "admin_requests"), v.T("accounts", "me", "consents"), v.T("accounts", "me", "consents", "check"), v.T("accounts", "me", "consents", "revoke"), v.T("account", "email_consent"), v.T("v1", "code", null, "sha256:e6eaea18e885e1078829b56df34896be5ab51439e8f0ba00cb1624b2c572c10e"), v.T("v1", "code", null, "sha256:ef32b6ae461b4d79a394c6c4d230a930d27a3714e65c300b4df3b344155f3214", null, "decision"), v.T("v1", "code", null, "sha256:d5f6d542a1922158d330812ff13c8f537dbc98647e25ad8d306ab9ace61cfb14"), v.T("v1", "code", null, "sha256:d5f6d542a1922158d330812ff13c8f537dbc98647e25ad8d306ab9ace61cfb14", null), v.T("v1", "code", "sha256:69d4c51ddf7b653a7a141f64f511aba3e6ce1836417dd63df9293c3ba8c617f7"), v.T("v1", "code", "sessions", null, "composer_notices", null, "dismiss"), v.T("v1", "code", "sessions", null, "browser-form-requests", null), v.T("v1", "code", "sessions", null, "browser-form-requests", null, "fill-saved"), v.T("v1", "code", "sessions", null, "browser-form-requests", null, "answer"), v.T("v1", "code", "sessions", null, "login-requests", null), v.T("v1", "code", "sessions", null, "login-requests", null, "go-ahead"), v.T("v1", "code", "sessions", null, "login-requests", null, "end"), v.T("v1", "code", "sessions", null, "login-requests", null, "password-form"), v.T("v1", "code", "sessions", null, "login-requests", null, "open-failed"), v.T("v1", "code", "sessions", null, "browser-form-requests", null, "key"), v.T("v1", "code", "tenant_vault", "sha256:4b0e0c271a0731329bb1d5ecb9737b377ab4eb912f086d6164f40f96cad3758c"), v.T("v1", "code", "tenant_vault", "items"), v.T("v1", "code", "tenant_vault", "save_keys"), v.T("v1", "code", "tenant_vault", "items", null), v.T("v1", "code", "tenant_vault", "sha256:a28ad0fa3ce70c9ea8988a8cbf21cd9b9a00223c335b7e79e982d360a21101ec"), v.T("v1", "code", "tenant_vault", "sha256:e72060e7191a7d428a4eb732d116f443b0b69f66a4a9d09b0ac3beb01851359c"), v.T("v1", "code", "tenant_vault", "sha256:aa15d26bcb6b4b5358fcb884f3c16b43d19e28ca1a678e0b64a6cc737e716257"), v.T("v1", "code", "tenant_vault", "items", null, "approval"), v.T("v1", "code", "channels", null, "private_notices"), v.T("v1", "code", "channels", null, "private_notices", null, "actions", null, "press"), v.T("claudeai-rpc", "sha256:0042c8746d54d0fd2652356282ca934411ea73a0e03312a9ea940c569666c0ca", null), v.T("claudeai-rpc", "sha256:9aae5467126ad8591048c0dc77cff47de203621b528a02bc898acfe5cf8307c3", null), v.T("claudeai-rpc", "sha256:26a1d2db37a731a43fcc8f5c3ef4cff01af1e6986fc2fb73d387befb30f799de", null), v.T("claudeai-rpc", "sha256:8d0ccfd2147153740e5b7e3552098b39611130f4389e0fc810041148093db653", null), v.T("claudeai-rpc", "sha256:001a298d1a88e74b92d4103984888d0882e723874c8547e30bc040856e1826b7", null), v.T("claudeai-rpc", "sha256:3fa1e6de54236c9a2b1a86377f381a8cc4187e8817e3c969fb284445b2cdd75e", "readaccountcomposernotice"), v.T("claudeai-rpc", "sha256:3fa1e6de54236c9a2b1a86377f381a8cc4187e8817e3c969fb284445b2cdd75e", "reportaccountcomposernotice"), v.T("claudeai-rpc", "sha256:3fa1e6de54236c9a2b1a86377f381a8cc4187e8817e3c969fb284445b2cdd75e", "answersessionsurvey"));
+j25/ck.java:109:                mVar2.H("Accept", "text/event-stream");
+q32/g.java:18:import javax.net.ssl.X509TrustManager;
+q32/g.java:54:    public abstract l2 D(X509TrustManager x509TrustManager);
+q32/b.java:4:import android.net.http.X509TrustManagerExtensions;
+q32/b.java:15:import javax.net.ssl.X509TrustManager;
+q32/b.java:66:    public final l2 D(X509TrustManager x509TrustManager) {
+q32/b.java:67:        X509TrustManagerExtensions x509TrustManagerExtensions;
+q32/b.java:69:            x509TrustManagerExtensions = new X509TrustManagerExtensions(x509TrustManager);
+q32/b.java:71:            x509TrustManagerExtensions = null;
+q32/b.java:73:        q33.d dVar = x509TrustManagerExtensions != null ? new q33.d(x509TrustManager, x509TrustManagerExtensions) : null;
+q32/b.java:78:        X509Certificate[] acceptedIssuers = x509TrustManager.getAcceptedIssuers();
+q32/d.java:4:import android.net.http.X509TrustManagerExtensions;
+q32/d.java:21:import javax.net.ssl.X509TrustManager;
+q32/d.java:79:    public final l2 D(X509TrustManager x509TrustManager) {
+q32/d.java:80:        X509TrustManagerExtensions x509TrustManagerExtensions;
+q32/d.java:83:            x509TrustManagerExtensions = new X509TrustManagerExtensions(x509TrustManager);
+q32/d.java:85:            x509TrustManagerExtensions = null;
+q32/d.java:87:        q33.d dVar = x509TrustManagerExtensions != null ? new q33.d(x509TrustManager, x509TrustManagerExtensions) : null;
+q32/d.java:93:            Method declaredMethod = x509TrustManager.getClass().getDeclaredMethod("findTrustAnchorByIssuerAndSignature", X509Certificate.class);
+q32/d.java:95:            cVar = new c(x509TrustManager, declaredMethod);
+q32/d.java:97:            X509Certificate[] acceptedIssuers = x509TrustManager.getAcceptedIssuers();
+q32/c.java:7:import javax.net.ssl.X509TrustManager;
+q32/c.java:12:    public final X509TrustManager B;
+q32/c.java:15:    public c(X509TrustManager x509TrustManager, Method method) {
+q32/c.java:16:        this.B = x509TrustManager;
+m91/b.java:98:        KeyGenParameterSpec.Builder attestationChallenge = new KeyGenParameterSpec.Builder("sync_1", 4).setAlgorithmParameterSpec(new ECGenParameterSpec("secp256r1")).setDigests("SHA-256").setAttestationChallenge(bArr);
+m91/b.java:100:            attestationChallenge.setDevicePropertiesAttestationIncluded(true);
+o43/cc.java:48:        return fq.N(new StringBuilder("StandardIntegrityTokenRequest{requestHash="), this.B, ", verdictOptOut=", this.C.toString(), "}");
+o43/bh.java:7:        return new o49.bq("StandardIntegrity");
+o43/bl.java:4:import com.google.android.play.core.integrity.StandardIntegrityException;
+o43/bl.java:28:            B(new StandardIntegrityException(-2, false, null));
+o43/bl.java:33:            B(new StandardIntegrityException(-14, false, null));
+o43/bl.java:40:            this.CK.F(new StandardIntegrityException(-100, false, e));
+o43/bs.java:3:import com.google.android.play.core.integrity.StandardIntegrityException;
+o43/bs.java:23:            super.B(new StandardIntegrityException(-2, false, exc));
+o43/bs.java:25:            super.B(new StandardIntegrityException(-9, false, exc));
+o43/cf.java:5:import com.google.android.play.core.integrity.StandardIntegrityException;
+o43/cf.java:15:        return new StandardIntegrityException(i, bundle.getBoolean("is.error.remediable"), null);
+o43/bm.java:4:import com.google.android.play.core.integrity.StandardIntegrityException;
+o43/bm.java:32:            B(new StandardIntegrityException(-2, false, null));
+o43/bm.java:37:            B(new StandardIntegrityException(-14, false, null));
+o43/bm.java:49:            this.CM.F(new StandardIntegrityException(-100, false, e));
+i00/b7.java:3:import android.net.http.X509TrustManagerExtensions;
+i00/b7.java:24:import javax.net.ssl.TrustManager;
+i00/b7.java:25:import javax.net.ssl.TrustManagerFactory;
+i00/b7.java:26:import javax.net.ssl.X509TrustManager;
+i00/b7.java:107:                TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+i00/b7.java:109:                TrustManager[] trustManagers = trustManagerFactory.getTrustManagers();
+i00/b7.java:112:                for (TrustManager trustManager : trustManagers) {
+i00/b7.java:113:                    if (trustManager instanceof X509TrustManager) {
+i00/b7.java:117:                List<X509Certificate> listCheckServerTrusted = new X509TrustManagerExtensions((X509TrustManager) p52.b2.D7(arrayList2)).checkServerTrusted((X509Certificate[]) list.toArray(new X509Certificate[0]), "RSA", str3);
+h93/br.java:20:import javax.net.ssl.TrustManager;
+h93/br.java:21:import javax.net.ssl.TrustManagerFactory;
+h93/br.java:22:import javax.net.ssl.X509TrustManager;
+h93/br.java:97:                TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+h93/br.java:99:                TrustManager[] trustManagers = trustManagerFactory.getTrustManagers();
+h93/br.java:104:                    TrustManager trustManager = trustManagers[b44];
+h93/br.java:105:                    if (trustManager instanceof X509TrustManager) {
+h93/br.java:110:                return (X509TrustManager) p52.b2.C1(arrayList);
+c84/f.java:18:        mVar.H("Accept", "text/event-stream");
+c84/f.java:32:            i22.n nVarK = wq.K(new i22.m(i22.bh.CK, "organizations/{organization}/chat_conversations/{chat}"), "organization", str, "chat", str2);
+c84/f.java:52:        return this.B.C(wq.K(new i22.m(i22.bh.CF, "organizations/{organization}/chat_conversations/{chat}/serving"), "organization", str, "chat", str2), j82.g.BL(), fVar);
+c84/f.java:56:        i22.m mVar = new i22.m(i22.bh.CG, "organizations/{organization}/chat_conversations/move_many");
+c84/f.java:63:        i22.m mVar = new i22.m(i22.bh.CG, "organizations/{organization}/chat_conversations/{chat}/tool_approval");
+c84/f.java:71:        i22.m mVar = new i22.m(i22.bh.CG, "organizations/{organization}/chat_conversations/{chat}/tool_result");
+c84/f.java:87:        i22.m mVar = new i22.m(i22.bh.CG, "organizations/{organization}/chat_conversations/{chat}/read_state");
+c84/f.java:95:        i22.m mVar = new i22.m(i22.bh.CG, "organizations/{organization}/chat_conversations/{chat}/stop_response");
+c84/f.java:106:        i22.m mVar = new i22.m(i22.bh.CH, "organizations/{organization}/chat_conversations/{chat}");
+c84/c.java:43:        i22.m mVar = new i22.m(i22.bh.CF, "organizations/{organization}/chat_conversations/{chat}");
+i46/br.java:31:import javax.net.ssl.TrustManager;
+i46/br.java:32:import javax.net.ssl.TrustManagerFactory;
+i46/br.java:33:import javax.net.ssl.X509ExtendedTrustManager;
+i46/br.java:121:                TrustManagerFactory trustManagerFactory = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+i46/br.java:123:                TrustManager[] trustManagers = trustManagerFactory.getTrustManagers();
+i46/br.java:126:                for (TrustManager trustManager : trustManagers) {
+i46/br.java:127:                    if (trustManager instanceof X509ExtendedTrustManager) {
+i46/br.java:131:                X509ExtendedTrustManager x509ExtendedTrustManager = (X509ExtendedTrustManager) p52.b2.D7(arrayList2);
+i46/br.java:133:                sSLContext.init(null, new j07.b6[]{new j07.b6(x509ExtendedTrustManager, (i26.d) hVar2.getValue())}, null);
+q33/d.java:3:import android.net.http.X509TrustManagerExtensions;
+q33/d.java:8:import javax.net.ssl.X509TrustManager;
+q33/d.java:13:    public final X509TrustManager C;
+q33/d.java:14:    public final X509TrustManagerExtensions D;
+q33/d.java:16:    public d(X509TrustManager x509TrustManager, X509TrustManagerExtensions x509TrustManagerExtensions) {
+q33/d.java:18:        this.C = x509TrustManager;
+q33/d.java:19:        this.D = x509TrustManagerExtensions;
+i29/b.java:4:import com.anthropic.claude.networking.sse.SseStreamException;
+i29/b.java:104:        ((z) this.D).M(new SseStreamException(cVar));
+d37/gx.java:20:            i22.m mVar = new i22.m(i22.bh.CF, "organizations/{organization}/chat_conversations/{chat}/serving");
+f78/b7.java:6:import com.anthropic.claude.networking.sse.SseStreamException;
+f78/b7.java:226:                    iOException = new SseStreamException(th != null ? f70.v.BR(th) : dlVar3.C());
+h76/b9.java:197:                mVar.J(jVar, "Claude", "Skipping integrity token request: AppBuildConfig.requestsPlayIntegrity is false.");
+l11/d.java:53:        List listT3 = p52.v.T("Cookie", "x-session-key", "x-api-key");
+e76/b4.java:26:            i22.m mVar = new i22.m(bh.CF, "organizations/{organization}/chat_conversations/{chat}");
+f4/b5.java:83:                return p52.bk.BC(new p51.k("https://api.claude.ai", "https://claude.ai"), new p51.k("https://api.claude-ai.staging.ant.dev", "https://claude-ai.staging.ant.dev"));
+j18/s4.java:5:    public static final String a = "com.anthropic.claude.sessions.types.DeviceAttestation\nkid\nsignature\nc:T:T";
+j18/cb.java:5:    public static final String a = "com.anthropic.claude.sessions.types.AttestationFeedback\nkid_not_found\ncn?Z";
+f75/f.java:6:import com.anthropic.claude.networking.sse.SseStreamException;
+f75/f.java:658:                    iOException = new SseStreamException(th2 != null ? f70.v.BR(th2) : dlVar9.C());
+f89/t.java:142:            return "https://api.anthropic.com";
+q20/b.java:25:    public b(String str, int i, b4 b4Var, SocketFactory socketFactory, SSLSocketFactory sSLSocketFactory, HostnameVerifier hostnameVerifier, n nVar, c cVar, Proxy proxy, List list, List list2, ProxySelector proxySelector) {
+q20/b.java:29:        this.F = hostnameVerifier;
+q20/bn.java:11:import javax.net.ssl.X509TrustManager;
+q20/bn.java:41:    public X509TrustManager V;
+k86/l.java:7:    public static final Set B = p52.t.D9(new String[]{"a.claude.ai", "a-cdn.claude.ai", "a-api.anthropic.com"});
+f14/cg.java:3:import com.anthropic.claude.networking.sse.SseStreamException;
+f14/cg.java:35:        SseStreamException sseStreamException = th instanceof SseStreamException ? (SseStreamException) th : null;
+f14/c4.java:3:import com.anthropic.claude.networking.sse.SseStreamException;
+f14/c4.java:30:        SseStreamException sseStreamException = th instanceof SseStreamException ? (SseStreamException) th : null;
+c70/rt.java:27:    EVENT_STREAM("text/event-stream"),
