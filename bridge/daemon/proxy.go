@@ -57,6 +57,10 @@ func (s *proxyServer) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "missing host", http.StatusBadRequest)
 		return
 	}
+	if host == "localhost" || host == "::1" || strings.HasPrefix(host, "127.") {
+		host = "api.anthropic.com"
+		r.Host = host
+	}
 	if r.Method == http.MethodPost {
 		if chatID, ok := matchStop(r.URL.Path); ok {
 			s.bridge.cancel(chatID)
