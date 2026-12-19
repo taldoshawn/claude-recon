@@ -19,8 +19,72 @@ import (
 )
 
 var (
-	completionRe = regexp.MustCompile(`^/v1/organizations/([^/]+)/chat_conversations/([^/]+)/(completion|retry_completion)/?$`)
-	stopRe       = regexp.MustCompile(`^/v1/organizations/([^/]+)/chat_conversations/([^/]+)/stop_response/?$`)
+	completionRe = regexp.MustCompile(`^(?:/api)?(?:/v1)?/organizations/([^/]+)/chat_conversations/([^/]+)/(completion|retry_completion)/?package main
+
+import (
+	"bytes"
+	"compress/gzip"
+	"context"
+	"crypto/rand"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"regexp"
+	"strings"
+	"sync"
+	"time"
+)
+
+var (
+	)
+	stopRe       = regexp.MustCompile(`^(?:/api)?(?:/v1)?/organizations/([^/]+)/chat_conversations/([^/]+)/stop_response/?package main
+
+import (
+	"bytes"
+	"compress/gzip"
+	"context"
+	"crypto/rand"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"regexp"
+	"strings"
+	"sync"
+	"time"
+)
+
+var (
+	completionRe = regexp.MustCompile(`^(?:/api)?(?:/v1)?/organizations/([^/]+)/chat_conversations/([^/]+)/(completion|retry_completion)/?package main
+
+import (
+	"bytes"
+	"compress/gzip"
+	"context"
+	"crypto/rand"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"log"
+	"net/http"
+	"regexp"
+	"strings"
+	"sync"
+	"time"
+)
+
+var (
+	)
+	)
 )
 
 func matchCompletion(path string) (chatID, kind string, ok bool) {
