@@ -8,9 +8,11 @@
 - Remove assinaturas antigas de META-INF; o apksigner assina depois.
 """
 
+import hashlib
 import struct
 import sys
 import zipfile
+import zlib
 
 OLD_URL = b"https://api.anthropic.com"
 NEW_URL = b"http://xxxxx@127.0.0.1:80"
@@ -23,6 +25,25 @@ NEW_STR = bytes([len(NEW_URL)]) + NEW_URL + b"\x00"
 
 NSCA_PATH = "res/xml/network_security_config.xml"
 ATTR_NAME = "cleartextTrafficPermitted"
+
+
+def fix_dex_header(data):
+    """Recalcula assinatura SHA-1 (20 bytes em 12) e checksum Adler32 (4 bytes em 8)."""
+    if len(data) < 112 or data[:4] != b"dex\n" or data[7:8] != b"\x00":
+        raise ValueError("DEX invalido")
+    buf = bytearray(data)
+    buf[12:32] = hashlib.sha1(bytes(buf[32:])).digest()
+    checksum = zlib.adler32(bytes(buf[12:])) & 0xFFFFFFFF
+    struct.pack_into("<I", buf, 8, checksum)
+    return bytes(buf)
+
+
+def check_dex_header(data):
+    if len(data) < 112 or data[:4] != b"dex\n" or data[7:8] != b"\x00":
+        return False
+    if hashlib.sha1(data[32:]).digest() != data[12:32]:
+        return False
+    return (zlib.adler32(data[12:]) & 0xFFFFFFFF) == struct.unpack_from("<I", data, 8)[0]
 
 
 def read_len8(buf, pos):
@@ -118,7 +139,7 @@ def patch_apk(src, dst):
             if name.startswith("classes") and name.endswith(".dex"):
                 n = data.count(OLD_STR)
                 if n:
-                    data = data.replace(OLD_STR, NEW_STR)
+                    data = fix_dex_header(data.replace(OLD_STR, NEW_STR))
                     dex_hits += n
             elif name == NSCA_PATH:
                 data, _found, changed = patch_nsca(data)
@@ -140,10 +161,14 @@ def verify_apk(path):
     import os
     old_left = 0
     new_count = 0
+    dex_files = 0
     with zipfile.ZipFile(path, "r") as z:
         for name in z.namelist():
             if name.startswith("classes") and name.endswith(".dex"):
                 data = z.read(name)
+                dex_files += 1
+                if not check_dex_header(data):
+                    raise ValueError(f"DEX com assinatura/checksum invalido: {name}")
                 old_left += data.count(OLD_STR)
                 new_count += data.count(NEW_STR)
         _patched, found, changed = patch_nsca(z.read(NSCA_PATH))
@@ -154,8 +179,8 @@ def verify_apk(path):
     if new_count != 1:
         raise ValueError(f"URL nova esperada 1x em DEX, achei {new_count}")
     print(
-        f"OK: {new_count} URL DEX trocada, {found} atributos NSCA true, "
-        f"tamanho patchado {os.path.getsize(path)} bytes"
+        f"OK: {dex_files} DEX validos, {new_count} URL trocada, "
+        f"{found} atributos NSCA true, tamanho {os.path.getsize(path)} bytes"
     )
 
 
