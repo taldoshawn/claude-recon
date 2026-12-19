@@ -1,0 +1,9 @@
+run=50448639257 commit=e98ce53679c58d5945630579889eb5020c97e6e2 date=2026-12-19T05:30:36Z
+xapk_sha=92bbbac52244b44c4edfb64428003c28359c7444f7f3b251d2f07f5c1b4b8681 expected=92bbbac52244b44c4edfb64428003c28359c7444f7f3b251d2f07f5c1b4b8681
+base=work/xapk/com.anthropic.claude.apk
+base_sha=a78f523d68514b3cce1ebc1b52f8def4dfe267f2ca789d08b7353fa796e24998 expected=a78f523d68514b3cce1ebc1b52f8def4dfe267f2ca789d08b7353fa796e24998
+arm=work/xapk/config.arm64_v8a.apk
+jadx_size=241616129 apktool_size=468796651
+java=openjdk version "17.0.21.1" 2026-11-17
+apktool_asset=https://github.com/iBotPeaches/Apktool/releases/download/v3.0.3/apktool_3.0.3.jar
+jadx_asset=https://github.com/skylot/jadx/releases/download/v1.5.7/jadx-1.5.7.zip
