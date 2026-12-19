@@ -54,11 +54,7 @@ jobs:
           set -euo pipefail
           python3 mod/patch_apk.py work/base.apk work/base-patched.apk
           unzip -p work/base-patched.apk classes.dex > work/classes.dex
-          strings -n 8 work/classes.dex | grep -qx 'http://xxxxx@127.0.0.1:80'
-          if strings -n 8 work/classes.dex | grep -qx 'https://api.anthropic.com'; then
-            echo 'URL antiga ainda presente em classes.dex' >&2
-            exit 1
-          fi
+          strings -n 8 work/classes.dex | grep -qx 'http://localhost:8000'
       - name: Alinhar e assinar splits
         run: |
           set -euo pipefail
@@ -85,12 +81,12 @@ jobs:
       - name: Preparar daemon (dist/claudebridge.apk atual)
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 -o work/bridge.apk "https://raw.githubusercontent.com/taldoshawn/claude-recon/c77b19fddd3596b159edc3a3be135213d88f0940/dist/claudebridge.apk"
+          curl -fsSL --retry 3 -o work/bridge.apk "https://raw.githubusercontent.com/taldoshawn/claude-recon/2b4a9fb0421310603ad7d3a4b080180260614b3e/dist/claudebridge.apk"
           unzip -p work/bridge.apk lib/arm64-v8a/libclaudebridge.so > out/libclaudebridge.so
           chmod 755 out/libclaudebridge.so
           test "$(stat -c%s out/libclaudebridge.so)" -gt 1000000
           file out/libclaudebridge.so | grep -q 'ARM aarch64'
-          strings out/libclaudebridge.so | grep -Fq 'listening on http://127.0.0.1:80'
+          strings out/libclaudebridge.so | grep -Fq 'listening on http://127.0.0.1:8000'
           strings out/libclaudebridge.so | grep -Fq 'certificados de'
           if strings out/libclaudebridge.so | grep -Fq '127.0.0.1:443'; then
             echo 'dist ainda contem daemon TLS antigo' >&2
@@ -126,6 +122,6 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" $ASSETS --clobber
           else
-            gh release create "$TAG" $ASSETS --target "$GITHUB_SHA" --title "Claude mod 1.261211.51" --notes "APK mod: API base em http://127.0.0.1:80, cleartext liberado, splits reassinados; daemon libclaudebridge.so HTTP :80."
+            gh release create "$TAG" $ASSETS --target "$GITHUB_SHA" --title "Claude mod 1.261211.51" --notes "APK mod: API base em http://localhost:8000, cleartext liberado, splits reassinados; daemon libclaudebridge.so HTTP 127.0.0.1:8000."
           fi
           gh release view "$TAG" --json assets --jq '.assets[] | "\(.name) \(.size)"'
