@@ -144,7 +144,7 @@ func main() {
 		DisableCompression:    true,
 		MaxIdleConns:          64,
 		IdleConnTimeout:       90 * time.Second,
-		TLSClientConfig:       &tls.Config{MinVersion: tls.VersionTLS12},
+		TLSClientConfig:       &tls.Config{MinVersion: tls.VersionTLS12, RootCAs: loadRoots()},
 	}
 	upstream := &http.Client{
 		Transport: upTr,
