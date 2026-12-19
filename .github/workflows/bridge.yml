@@ -76,13 +76,25 @@ jobs:
       - name: Publish dist
         run: |
           set -euo pipefail
+          mkdir -p /tmp/dist-new
+          cp dist/claudebridge.apk dist/claudebridge.apk.sha256 /tmp/dist-new/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist/claudebridge.apk dist/claudebridge.apk.sha256
-          if git diff --cached --quiet; then
-            echo "dist unchanged"
-            exit 0
-          fi
-          git commit -m "bridge: APK arm64 (CI)"
-          git pull --rebase origin main
-          git push
+          for i in 1 2 3; do
+            git fetch origin main
+            git reset --hard origin/main
+            cp /tmp/dist-new/claudebridge.apk dist/claudebridge.apk
+            cp /tmp/dist-new/claudebridge.apk.sha256 dist/claudebridge.apk.sha256
+            git add dist/claudebridge.apk dist/claudebridge.apk.sha256
+            if git diff --cached --quiet; then
+              echo "dist unchanged"
+              exit 0
+            fi
+            git commit -m "bridge: APK arm64 (CI)"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            sleep 3
+          done
+          echo "falha ao publicar dist" >&2
+          exit 1
