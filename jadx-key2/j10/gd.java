@@ -1,0 +1,5 @@
+package j10;
+
+/* JADX INFO: loaded from: classes3.dex */
+public interface gd {
+}
