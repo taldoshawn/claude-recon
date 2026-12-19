@@ -258,7 +258,7 @@ func mountClaude(last map[string]string) {
 
 func mountLoop(ctx context.Context) {
 	last := map[string]string{}
-	ticker := time.NewTicker(1500 * time.Millisecond)
+	ticker := time.NewTicker(300 * time.Millisecond)
 	defer ticker.Stop()
 	for {
 		mountClaude(last)
