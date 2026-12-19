@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"log"
+	"net"
 	"net/http"
 	"os"
 	"os/exec"
@@ -132,15 +133,8 @@ func main() {
 		log.Printf("assets: %v", err)
 		os.Exit(1)
 	}
-	cert, err := tls.LoadX509KeyPair(serverCertFile, serverKeyFile)
-	if err != nil {
-		log.Printf("cert/key: %v", err)
-		os.Exit(1)
-	}
-
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	go mountLoop(ctx)
 
 	res := newDNSResolver()
 	upTr := &http.Transport{
@@ -171,21 +165,16 @@ func main() {
 		IdleTimeout:       120 * time.Second,
 		ErrorLog:          log.Default(),
 	}
-	tlsCfg := &tls.Config{
-		Certificates: []tls.Certificate{cert},
-		NextProtos:   []string{"http/1.1"},
-		MinVersion:   tls.VersionTLS12,
-	}
-	ln, err := tls.Listen("tcp", "127.0.0.1:443", tlsCfg)
+	ln, err := net.Listen("tcp", "127.0.0.1:80")
 	if err != nil {
-		if pid := pidOnPort(443); pid > 0 {
-			log.Printf("port 443 held by pid=%d cmd=%q", pid, readCmdline(pid))
+		if pid := pidOnPort(80); pid > 0 {
+			log.Printf("port 80 held by pid=%d cmd=%q", pid, readCmdline(pid))
 		}
-		log.Printf("listen 127.0.0.1:443: %v", err)
+		log.Printf("listen 127.0.0.1:80: %v", err)
 		os.Exit(1)
 	}
 	writePid()
-	log.Printf("listening on 127.0.0.1:443")
+	log.Printf("listening on http://127.0.0.1:80")
 
 	sig := make(chan os.Signal, 1)
 	signal.Notify(sig, syscall.SIGTERM, syscall.SIGINT)
