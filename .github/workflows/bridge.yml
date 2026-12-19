@@ -57,15 +57,18 @@ jobs:
         run: |
           set -euo pipefail
           APK=bridge/app/build/outputs/apk/debug/app-debug.apk
+          BT="$ANDROID_HOME/build-tools/35.0.0"
           unzip -l "$APK" | grep -E 'assets/xposed_init|lib/arm64-v8a/libclaudebridge.so'
           test "$(unzip -p "$APK" assets/xposed_init)" = "com.claudebridge.HookEntry"
           DEX=$(mktemp -d)
           unzip -q -o "$APK" 'classes*.dex' -d "$DEX"
-          strings "$DEX"/*.dex | grep -q 'Lcom/claudebridge/HookEntry;'
-          if strings "$DEX"/*.dex | grep -q 'Lde/robv/android/xposed/XposedBridge;'; then
+          "$BT/dexdump" "$DEX"/classes*.dex > "$DEX/dump.txt"
+          grep -q "Class descriptor  : 'Lcom/claudebridge/HookEntry;'" "$DEX/dump.txt"
+          if grep -q "Class descriptor  : 'Lde/robv/android/xposed/" "$DEX/dump.txt"; then
             echo 'xposed stub leaked into APK' >&2
             exit 1
           fi
+          "$BT/apksigner" verify --print-certs "$APK" | head -4
           mkdir -p dist
           cp "$APK" dist/claudebridge.apk
           sha256sum dist/claudebridge.apk | tee dist/claudebridge.apk.sha256
