@@ -85,7 +85,7 @@ jobs:
       - name: Preparar daemon (dist/claudebridge.apk atual)
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 -o work/bridge.apk "https://raw.githubusercontent.com/taldoshawn/claude-recon/main/dist/claudebridge.apk?v=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          curl -fsSL --retry 3 -o work/bridge.apk "https://raw.githubusercontent.com/taldoshawn/claude-recon/c77b19fddd3596b159edc3a3be135213d88f0940/dist/claudebridge.apk"
           unzip -p work/bridge.apk lib/arm64-v8a/libclaudebridge.so > out/libclaudebridge.so
           chmod 755 out/libclaudebridge.so
           test "$(stat -c%s out/libclaudebridge.so)" -gt 1000000
