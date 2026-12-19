@@ -5,6 +5,7 @@ import (
 	"compress/gzip"
 	"context"
 	"crypto/tls"
+	"encoding/binary"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -24,6 +25,7 @@ import (
 var (
 	chatRe = regexp.MustCompile("/chat_conversations/([^/?#]+)")
 	orgRe  = regexp.MustCompile("/organizations/([^/?#]+)")
+	dnsSeq uint32
 )
 
 type proxy struct {
@@ -330,42 +332,198 @@ func querySuffix(q string) string {
 	return "?" + q
 }
 
-func newResolver(dnsFlag string) *net.Resolver {
+func parseDNSServers(dnsFlag string) []string {
 	var servers []string
 	for _, s := range strings.Split(dnsFlag, ",") {
 		s = strings.TrimSpace(s)
-		if s != "" {
-			servers = append(servers, s)
+		if s == "" {
+			continue
 		}
+		if !strings.Contains(s, ":") {
+			s += ":53"
+		}
+		servers = append(servers, s)
 	}
 	if len(servers) == 0 {
 		servers = []string{"10.10.10.10:53"}
 	}
-	return &net.Resolver{
-		PreferGo: true,
-		Dial: func(ctx context.Context, network, address string) (net.Conn, error) {
-			d := net.Dialer{Timeout: 3 * time.Second}
-			var last error
-			for _, s := range servers {
-				if !strings.Contains(s, ":") {
-					s += ":53"
-				}
-				proto := "udp"
-				if strings.HasPrefix(network, "tcp") {
-					proto = "tcp"
-				}
-				c, err := d.DialContext(ctx, proto, s)
-				if err == nil {
-					return c, nil
-				}
+	return servers
+}
+
+type upstreamDialer struct {
+	servers []string
+}
+
+func (u *upstreamDialer) DialContext(ctx context.Context, network, addr string) (net.Conn, error) {
+	host, port, err := net.SplitHostPort(addr)
+	if err != nil {
+		return nil, err
+	}
+	var ips []net.IP
+	if ip := net.ParseIP(host); ip != nil {
+		ips = []net.IP{ip}
+	} else {
+		ips, err = resolveHost(host, u.servers)
+		if err != nil {
+			return nil, err
+		}
+	}
+	var last error
+	d := &net.Dialer{}
+	for _, ip := range ips {
+		c, derr := d.DialContext(ctx, network, net.JoinHostPort(ip.String(), port))
+		if derr == nil {
+			return c, nil
+		}
+		last = derr
+	}
+	if last == nil {
+		last = fmt.Errorf("no addresses for %s", host)
+	}
+	return nil, last
+}
+
+func encodeQName(name string) ([]byte, error) {
+	name = strings.TrimSuffix(name, ".")
+	var b []byte
+	for _, lbl := range strings.Split(name, ".") {
+		if len(lbl) == 0 || len(lbl) > 63 {
+			return nil, fmt.Errorf("bad dns label for %q", name)
+		}
+		b = append(b, byte(len(lbl)))
+		b = append(b, lbl...)
+	}
+	b = append(b, 0)
+	return b, nil
+}
+
+func skipName(msg []byte, off int) (int, error) {
+	for {
+		if off >= len(msg) {
+			return 0, fmt.Errorf("short dns name")
+		}
+		l := int(msg[off])
+		if l == 0 {
+			return off + 1, nil
+		}
+		if l&0xC0 == 0xC0 {
+			if off+1 >= len(msg) {
+				return 0, fmt.Errorf("short dns ptr")
+			}
+			return off + 2, nil
+		}
+		if l&0xC0 != 0 {
+			return 0, fmt.Errorf("bad dns label")
+		}
+		off += 1 + l
+		if off > len(msg) {
+			return 0, fmt.Errorf("short dns label")
+		}
+	}
+}
+
+func queryDNS(server, host string, qtype uint16) ([]net.IP, error) {
+	qname, err := encodeQName(host)
+	if err != nil {
+		return nil, err
+	}
+	id := uint16(atomic.AddUint32(&dnsSeq, 1))
+	q := make([]byte, 12)
+	binary.BigEndian.PutUint16(q[0:2], id)
+	binary.BigEndian.PutUint16(q[2:4], 0x0100)
+	binary.BigEndian.PutUint16(q[4:6], 1)
+	q = append(q, qname...)
+	q = append(q, byte(qtype>>8), byte(qtype), 0, 1)
+
+	conn, err := net.DialTimeout("udp", server, 1500*time.Millisecond)
+	if err != nil {
+		return nil, err
+	}
+	defer conn.Close()
+	_ = conn.SetDeadline(time.Now().Add(2 * time.Second))
+	if _, err := conn.Write(q); err != nil {
+		return nil, err
+	}
+	buf := make([]byte, 2048)
+	n, err := conn.Read(buf)
+	if err != nil {
+		return nil, err
+	}
+	resp := buf[:n]
+	if len(resp) < 12 {
+		return nil, fmt.Errorf("short dns response")
+	}
+	if binary.BigEndian.Uint16(resp[0:2]) != id {
+		return nil, fmt.Errorf("dns id mismatch")
+	}
+	flags := binary.BigEndian.Uint16(resp[2:4])
+	if flags&0x8000 == 0 {
+		return nil, fmt.Errorf("dns not a response")
+	}
+	if rcode := flags & 0xF; rcode != 0 {
+		return nil, fmt.Errorf("dns rcode %d", rcode)
+	}
+	qd := int(binary.BigEndian.Uint16(resp[4:6]))
+	an := int(binary.BigEndian.Uint16(resp[6:8]))
+	off := 12
+	for i := 0; i < qd; i++ {
+		off, err = skipName(resp, off)
+		if err != nil {
+			return nil, err
+		}
+		off += 4
+		if off > len(resp) {
+			return nil, fmt.Errorf("short dns question")
+		}
+	}
+	var ips []net.IP
+	for i := 0; i < an; i++ {
+		off, err = skipName(resp, off)
+		if err != nil {
+			return nil, err
+		}
+		if off+10 > len(resp) {
+			return nil, fmt.Errorf("short dns rr")
+		}
+		typ := binary.BigEndian.Uint16(resp[off : off+2])
+		class := binary.BigEndian.Uint16(resp[off+2 : off+4])
+		rdlen := int(binary.BigEndian.Uint16(resp[off+8 : off+10]))
+		off += 10
+		if off+rdlen > len(resp) {
+			return nil, fmt.Errorf("short dns rdata")
+		}
+		if class == 1 {
+			if typ == 1 && rdlen == 4 {
+				ips = append(ips, net.IPv4(resp[off], resp[off+1], resp[off+2], resp[off+3]))
+			}
+			if typ == 28 && rdlen == 16 {
+				ip := make(net.IP, 16)
+				copy(ip, resp[off:off+16])
+				ips = append(ips, ip)
+			}
+		}
+		off += rdlen
+	}
+	return ips, nil
+}
+
+func resolveHost(host string, servers []string) ([]net.IP, error) {
+	var last error
+	for _, s := range servers {
+		for _, qt := range []uint16{1, 28} {
+			ips, err := queryDNS(s, host, qt)
+			if err == nil && len(ips) > 0 {
+				return ips, nil
+			}
+			if err != nil {
 				last = err
 			}
-			if last == nil {
-				last = fmt.Errorf("no dns servers")
-			}
-			return nil, last
-		},
+		}
 	}
+	if last == nil {
+		last = fmt.Errorf("dns: no records for %s", host)
+	}
+	return nil, last
 }
 
 func main() {
@@ -383,14 +541,9 @@ func main() {
 	if err != nil {
 		log.Fatalf("load cert/key: %v", err)
 	}
-	res := newResolver(*dns)
-	dialer := &net.Dialer{
-		Timeout:   15 * time.Second,
-		KeepAlive: 30 * time.Second,
-		Resolver:  res,
-	}
+	ud := &upstreamDialer{servers: parseDNSServers(*dns)}
 	tr := &http.Transport{
-		DialContext:           dialer.DialContext,
+		DialContext:           ud.DialContext,
 		TLSHandshakeTimeout:   15 * time.Second,
 		ResponseHeaderTimeout: 90 * time.Second,
 		DisableCompression:    true,
