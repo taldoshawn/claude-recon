@@ -165,16 +165,16 @@ func main() {
 		IdleTimeout:       120 * time.Second,
 		ErrorLog:          log.Default(),
 	}
-	ln, err := net.Listen("tcp", "127.0.0.1:80")
+	ln, err := net.Listen("tcp", "127.0.0.1:8000")
 	if err != nil {
 		if pid := pidOnPort(80); pid > 0 {
 			log.Printf("port 80 held by pid=%d cmd=%q", pid, readCmdline(pid))
 		}
-		log.Printf("listen 127.0.0.1:80: %v", err)
+		log.Printf("listen 127.0.0.1:8000: %v", err)
 		os.Exit(1)
 	}
 	writePid()
-	log.Printf("listening on http://127.0.0.1:80")
+	log.Printf("listening on http://127.0.0.1:8000")
 
 	sig := make(chan os.Signal, 1)
 	signal.Notify(sig, syscall.SIGTERM, syscall.SIGINT)
