@@ -24,10 +24,10 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p work out
-          curl -fL --retry 3 -o work/base.apk 'https://temp.sh/AWKGP/base.apk'
-          curl -fL --retry 3 -o work/split_config.arm64_v8a.apk 'https://temp.sh/CsYIo/split_config.arm64_v8a.apk'
-          curl -fL --retry 3 -o work/split_config.pt.apk 'https://temp.sh/qIOqy/split_config.pt.apk'
-          curl -fL --retry 3 -o work/split_config.xhdpi.apk 'https://temp.sh/cljMx/split_config.xhdpi.apk'
+          curl -fsSL --retry 3 -X POST -o work/base.apk 'https://temp.sh/AWKGP/base.apk'
+          curl -fsSL --retry 3 -X POST -o work/split_config.arm64_v8a.apk 'https://temp.sh/CsYIo/split_config.arm64_v8a.apk'
+          curl -fsSL --retry 3 -X POST -o work/split_config.pt.apk 'https://temp.sh/qIOqy/split_config.pt.apk'
+          curl -fsSL --retry 3 -X POST -o work/split_config.xhdpi.apk 'https://temp.sh/cljMx/split_config.xhdpi.apk'
           cat > work/SHA256SUMS <<'EOF'
           a78f523d68514b3cce1ebc1b52f8def4dfe267f2ca789d08b7353fa796e24998  work/base.apk
           081c3936cf65569a32e47608849dd380ac12f29f5effb564f308e22f576a06ee  work/split_config.arm64_v8a.apk
@@ -91,6 +91,7 @@ jobs:
           test "$(stat -c%s out/libclaudebridge.so)" -gt 1000000
           file out/libclaudebridge.so | grep -q 'ARM aarch64'
           strings out/libclaudebridge.so | grep -Fq 'listening on http://127.0.0.1:80'
+          strings out/libclaudebridge.so | grep -Fq 'certificados de'
           if strings out/libclaudebridge.so | grep -Fq '127.0.0.1:443'; then
             echo 'dist ainda contem daemon TLS antigo' >&2
             exit 1
