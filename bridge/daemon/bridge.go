@@ -19,72 +19,8 @@ import (
 )
 
 var (
-	completionRe = regexp.MustCompile(`^(?:/api)?(?:/v1)?/organizations/([^/]+)/chat_conversations/([^/]+)/(completion|retry_completion)/?package main
-
-import (
-	"bytes"
-	"compress/gzip"
-	"context"
-	"crypto/rand"
-	"encoding/hex"
-	"encoding/json"
-	"errors"
-	"fmt"
-	"io"
-	"log"
-	"net/http"
-	"regexp"
-	"strings"
-	"sync"
-	"time"
-)
-
-var (
-	)
-	stopRe       = regexp.MustCompile(`^(?:/api)?(?:/v1)?/organizations/([^/]+)/chat_conversations/([^/]+)/stop_response/?package main
-
-import (
-	"bytes"
-	"compress/gzip"
-	"context"
-	"crypto/rand"
-	"encoding/hex"
-	"encoding/json"
-	"errors"
-	"fmt"
-	"io"
-	"log"
-	"net/http"
-	"regexp"
-	"strings"
-	"sync"
-	"time"
-)
-
-var (
-	completionRe = regexp.MustCompile(`^(?:/api)?(?:/v1)?/organizations/([^/]+)/chat_conversations/([^/]+)/(completion|retry_completion)/?package main
-
-import (
-	"bytes"
-	"compress/gzip"
-	"context"
-	"crypto/rand"
-	"encoding/hex"
-	"encoding/json"
-	"errors"
-	"fmt"
-	"io"
-	"log"
-	"net/http"
-	"regexp"
-	"strings"
-	"sync"
-	"time"
-)
-
-var (
-	)
-	)
+	completionRe = regexp.MustCompile(`^/(api/)?(v1/)?organizations/([^/]+)/chat_conversations/([^/]+)/(completion|retry_completion)/?$`)
+	stopRe       = regexp.MustCompile(`^/(api/)?(v1/)?organizations/([^/]+)/chat_conversations/([^/]+)/stop_response/?$`)
 )
 
 func matchCompletion(path string) (chatID, kind string, ok bool) {
@@ -92,7 +28,7 @@ func matchCompletion(path string) (chatID, kind string, ok bool) {
 	if m == nil {
 		return "", "", false
 	}
-	return m[2], m[3], true
+	return m[4], m[5], true
 }
 
 func matchStop(path string) (chatID string, ok bool) {
@@ -100,7 +36,7 @@ func matchStop(path string) (chatID string, ok bool) {
 	if m == nil {
 		return "", false
 	}
-	return m[2], true
+	return m[4], true
 }
 
 type activeTurn struct {
